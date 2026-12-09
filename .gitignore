@@ -22,3 +22,14 @@ __pycache__/
 *.zip
 .DS_Store
 Thumbs.db
+
+# LaTeX
+*.aux
+*.toc
+*.lof
+*.lot
+*.out
+*.log
+*.nav
+*.snm
+*.vrb
