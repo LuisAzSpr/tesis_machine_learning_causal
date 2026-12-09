@@ -23,13 +23,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# LaTeX
-*.aux
-*.toc
-*.lof
-*.lot
-*.out
-*.log
-*.nav
-*.snm
-*.vrb
+
+# Informes, presentaciones y documentos de trabajo (solo locales)
+informe/
+nuevo_informe/
+docs/
+entregable/
+prompt.md

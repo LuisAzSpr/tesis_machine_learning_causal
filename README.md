@@ -20,20 +20,15 @@ Tesis de Luis Angel Azaña Vega (Ciencia de la Computación, UNI). Asesor: Cesar
 Módulos: `causal_utils.py` (estimadores), `extraccion_ia.py` (prompt y API), `semisintetico.py` (simulación).
 Trabajo previo (EDA): `notebook0_data_wrangling`, `notebook1`.
 
-## Informe (`informe/`)
-
-- `tesis.tex` → `tesis.pdf` y `tesis.docx` (manuscrito; el DOCX lo genera `a_docx.py`), `presentacion.tex` → `presentacion.pdf`, `guia_explicativa.pdf`, `resumen_modelo_irm.pdf`.
-- Para regenerar las tablas y compilar (desde `informe/`): `../.venv/Scripts/python.exe tablas_manuscrito.py`, luego `./tectonic.exe --keep-intermediates tesis.tex` y `../.venv/Scripts/python.exe a_docx.py`.
-
 ## Reproducir todo
 
 ```
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
-.venv/Scripts/python.exe main.py            # notebooks, tablas, PDF, DOCX y manifest.sha256
+.venv/Scripts/python.exe main.py            # notebooks en orden y manifest.sha256
 .venv/Scripts/python.exe -m pytest tests -q # pruebas de no fuga
 ```
 
-`main.py --rapido` omite la simulación; `main.py --solo-informe` solo rehace tablas, PDF y DOCX. El protocolo preespecificado está en `protocol/` y el esquema de datos y la política de privacidad en `data_schema/`.
+`main.py --rapido` omite la simulación. Las tablas y figuras quedan en `notebooks/resultados/`. El protocolo preespecificado está en `protocol/` y el esquema de datos y la política de privacidad en `data_schema/`.
 
 Los datos (`data/`, `csv/`) y la clave (`.env`) no se versionan.
