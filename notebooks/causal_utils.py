@@ -421,30 +421,8 @@ def moran_i(z, vecinos, nperm=999, seed=SEED):
 
 
 # --------------------------------------------------------------------------- salidas
-def _esc(x):
-    s = str(x)
-    for a, b in [("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"),
-                 ("$", r"\$"), ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"), ("^", r"\^{}")]:
-        s = s.replace(a, b)
-    return s
-
-
-def guardar_tabla(df, nombre, decimales=3, origen=""):
-    """Guarda la tabla como CSV y como tabular LaTeX (booktabs) para el manuscrito."""
+def guardar_tabla(df, nombre):
+    """Guarda la tabla como CSV en resultados/tablas."""
     TAB.mkdir(parents=True, exist_ok=True)
     df.to_csv(TAB / f"{nombre}.csv", index=False)
-
-    def fmt(v):
-        if isinstance(v, (float, np.floating)):
-            return "" if np.isnan(v) else f"{v:,.{decimales}f}"
-        if isinstance(v, (int, np.integer)):
-            return f"{v:,}"
-        return _esc(v)
-
-    alin = "".join("l" if df[c].dtype == object else "r" for c in df.columns)
-    lineas = [f"% Generado por {origen} -> {nombre}.csv", r"\begin{tabular}{" + alin + "}", r"\toprule",
-              " & ".join(_esc(c) for c in df.columns) + r" \\", r"\midrule"]
-    lineas += [" & ".join(fmt(v) for v in fila) + r" \\" for fila in df.itertuples(index=False)]
-    lineas += [r"\bottomrule", r"\end{tabular}"]
-    (TAB / f"{nombre}.tex").write_text("\n".join(lineas), encoding="utf-8")
     return df

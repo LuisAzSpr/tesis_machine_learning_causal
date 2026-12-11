@@ -1,0 +1,6 @@
+clase_IA,N_poblacion,n_muestra,pct_incluida,pct_costo_extra,pct_no_tiene,acierto_tipo
+incluida,1095,110,100.0,0.0,0.0,100.0
+no_tiene,297,50,18.0,14.000000000000002,68.0,68.0
+sin_mencion,659,40,0.0,0.0,100.0,100.0
+costo_extra,150,30,6.666666666666667,93.33333333333333,0.0,93.33333333333333
+ambigua,19,19,100.0,0.0,0.0,0.0

@@ -1,0 +1,18 @@
+metrica,valor
+Avisos etiquetados,249.0
+"Exactitud sí/no, muestra (%)",93.57429718875501
+"Exactitud sí/no, ponderada (%)",95.71891891891892
+Precisión de 'tiene cochera' (%),100.0
+Recall de 'tiene cochera' (%),93.00682834942309
+F1 de 'tiene cochera',0.9637672319141148
+Kappa de Cohen sí/no,0.9116275678454842
+"Exactitud del tipo, muestra (%)",85.14056224899599
+"Exactitud del tipo, ponderada (%)",94.4126126126126
+Tratados (incluida) bien clasificados (%),100.0
+  límite inferior IC 95 % (%),96.70208059677803
+Controles que sí tienen cochera incluida (%),5.592050209205022
+  límite superior IC 95 % (%),15.839313572067876
+Factor de atenuación (PPV + NPV - 1),0.9440794979079498
+  valor conservador,0.8086276702471016
+"Acuerdo entre etiquetadores, tipo (%)",100.0
+Kappa entre etiquetadores (tipo),1.0
