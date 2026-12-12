@@ -13,7 +13,5 @@
   "controles_con_cochera": 5.592050209205022,
   "controles_con_cochera_sup": 15.839313572067876,
   "factor_atenuacion": 0.9440794979079498,
-  "factor_atenuacion_conservador": 0.8086276702471016,
-  "acuerdo_etiquetadores_tipo": 100.0,
-  "kappa_etiquetadores_tipo": 1.0
+  "factor_atenuacion_conservador": 0.8086276702471016
 }
