@@ -31,9 +31,17 @@ def correr_notebook(nombre):
     print(f"  {nombre}: {time.time() - t0:.0f} s")
 
 
+def huella(p):
+    """SHA-256 del archivo; en los de texto, con fin de línea LF para que coincida en Windows y en Linux."""
+    b = p.read_bytes()
+    if p.suffix in (".csv", ".json", ".txt"):
+        b = b.replace(b"\r\n", b"\n")
+    return hashlib.sha256(b).hexdigest()
+
+
 def manifest():
     rutas = sorted(p for p in (NB / "resultados").rglob("*.*") if p.is_file())
-    lineas = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(RAIZ).as_posix()}" for p in rutas]
+    lineas = [f"{huella(p)}  {p.relative_to(RAIZ).as_posix()}" for p in rutas]
     (RAIZ / "manifest.sha256").write_text("\n".join(lineas) + "\n", encoding="utf-8")
     print(f"  manifest.sha256: {len(lineas)} archivos")
 

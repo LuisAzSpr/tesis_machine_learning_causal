@@ -22,6 +22,7 @@ datos = pytest.mark.skipif(not (BASE.exists() and COCHERA.exists()), reason="sin
 def test_controles_no_contienen_el_resultado():
     prohibidas = {"precio", "Y", "precioxm2", "T", "banos_dorm"}
     assert not prohibidas & set(cu.NUM + cu.CAT)
+    assert not prohibidas & set(cu.NUM_C + cu.CAT)
 
 
 def test_folds_no_reparten_un_edificio():

@@ -30,8 +30,9 @@ CLASE = {"miraflores": "clase1", "san-isidro": "clase1", "barranco": "clase1", "
          "surco": "clase2", "cercado": "clase3", "san-miguel": "clase3", "chorrillos": "clase3",
          "la-molina": "clase3"}
 
-# Conjunto de ajuste principal (S1), fijado por el DAG antes de estimar
+# Conjuntos de ajuste declarados por el DAG: S1 para los baños y el de la cochera (incluye los baños)
 NUM = ["area_log", "dormitorios", "antig", "antig_na", "latitud", "longitud", "dias_pub"]
+NUM_C = ["area_log", "dormitorios", "banos", "antig", "antig_na", "latitud", "longitud", "dias_pub"]
 CAT = ["distrito", "tipo_ubic"]
 
 
@@ -242,20 +243,22 @@ def dml_irm(Y, D, X, grupos, clusters=None, k=5, n_rep=1, seed=SEED, recorte=(0.
     salida = {}
     m_med, g1_med, g0_med = np.mean(ms, 0), np.mean(g1s, 0), np.mean(g0s, 0)
     for nombre, lo, hi in [("completa", 0.0, 1.0), ("recortada", *recorte)]:
-        ths, ses_r = [], []
+        mask = (m_med >= lo) & (m_med <= hi)
+        ths, ses_r, ns, ths_fijo = [], [], [], []
         for m, g1, g0 in zip(ms, g1s, g0s):
-            mask = (m >= lo) & (m <= hi)
-            th, ses, _ = estimar(m, g1, g0, mask)
-            ths.append(th); ses_r.append(ses)
+            mask_r = (m >= lo) & (m <= hi)                  # soporte de la propia repetición (estimador principal)
+            th, ses, _ = estimar(m, g1, g0, mask_r)
+            ths.append(th); ses_r.append(ses); ns.append(int(mask_r.sum()))
+            ths_fijo.append(estimar(m, g1, g0, mask)[0])   # misma población en todas las repeticiones
         ths = np.array(ths); th = float(np.median(ths))
         se = {c: float(np.sqrt(np.median(np.array([s[c] ** 2 for s in ses_r]) + (ths - th) ** 2)))
               for c in ses_r[0]}
-        mask = (m_med >= lo) & (m_med <= hi)
         _, _, phi = estimar(m_med, g1_med, g0_med, mask)
         mc = np.clip(m_med, 0.01, 0.99)
         alpha = (D / mc - (1 - D) / (1 - mc))[mask]
         gD = np.where(D == 1, g1_med, g0_med)
-        salida[nombre] = {"theta": th, "se": se, "thetas": ths, "n": int(mask.sum()), "mask": mask, "phi": phi,
+        salida[nombre] = {"theta": th, "se": se, "thetas": ths, "ns": np.array(ns), "thetas_fijo": np.array(ths_fijo),
+                          "theta_fijo": float(np.median(ths_fijo)), "n": int(mask.sum()), "mask": mask, "phi": phi,
                           "sigma2": float(np.mean((Y - gD)[mask] ** 2)), "nu2": float(np.mean(alpha ** 2))}
     from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
     gD = np.where(D == 1, g1_med, g0_med)

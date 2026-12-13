@@ -13,5 +13,21 @@
   "controles_con_cochera": 5.592050209205022,
   "controles_con_cochera_sup": 15.839313572067876,
   "factor_atenuacion": 0.9440794979079498,
-  "factor_atenuacion_conservador": 0.8086276702471016
+  "factor_atenuacion_conservador": 0.8086276702471016,
+  "conteos": {
+    "tratados": {
+      "k": 110,
+      "n": 110
+    },
+    "no_tiene": {
+      "k": 9,
+      "n": 50,
+      "N": 297
+    },
+    "sin_mencion": {
+      "k": 0,
+      "n": 40,
+      "N": 659
+    }
+  }
 }

@@ -1,6 +1,6 @@
 # Protocolo del análisis causal
 
-Fijado antes de estimar el efecto principal (notebook 3b). No se cambió en función de los resultados.
+Declarado en el notebook 3b. Entró al repositorio en el mismo commit que los primeros resultados, por lo que no es un preregistro.
 
 ## Pregunta y estimando
 
@@ -29,7 +29,7 @@ Figura: `notebooks/resultados/figuras/F1b_dag_cochera.png`.
 - Errores estándar agrupados por edificio; alternativa por bloque de 1 km.
 - Recorte de la propensión en [0.05, 0.95] como política declarada.
 
-## Análisis preespecificados
+## Análisis declarados
 
 | Código | Análisis | Regla de decisión |
 |---|---|---|
