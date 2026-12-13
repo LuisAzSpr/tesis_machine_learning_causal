@@ -4,6 +4,7 @@ Tesis de Luis Angel Azaña Vega (Ciencia de la Computación, UNI). Asesor: Cesar
 
 **Pregunta:** bajo los supuestos declarados, ¿cuánto cambia el precio de oferta de un alquiler en Lima cuando el aviso incluye al menos una cochera, comparando departamentos equivalentes en lo observado?
 **Resultado principal:** +7.5 % (IC 95 %: 3.7–11.4 %), unos S/ 199 al mes, en avisos con dirección exacta y soporte común. Difiere por clase de distrito (1.5 %, 10.3 % y 17.8 %).
+**Versión evaluada:** los resultados de la tesis corresponden al commit `dc6b1d15d1a7d026312681cba70c638e827aec03`.
 
 ## Notebooks (`notebooks/`), en orden de ejecución
 
