@@ -30,9 +30,10 @@ CLASE = {"miraflores": "clase1", "san-isidro": "clase1", "barranco": "clase1", "
          "surco": "clase2", "cercado": "clase3", "san-miguel": "clase3", "chorrillos": "clase3",
          "la-molina": "clase3"}
 
-# Conjuntos de ajuste declarados por el DAG: S1 para los baños y el de la cochera (incluye los baños)
-NUM = ["area_log", "dormitorios", "antig", "antig_na", "latitud", "longitud", "dias_pub"]
-NUM_C = ["area_log", "dormitorios", "banos", "antig", "antig_na", "latitud", "longitud", "dias_pub"]
+# Conjuntos de ajuste declarados por el DAG: S1 para los baños y el de la cochera (incluye los baños).
+# dias_pub no se ajusta: la permanencia del aviso puede depender del precio.
+NUM = ["area_log", "dormitorios", "antig", "antig_na", "latitud", "longitud"]
+NUM_C = ["area_log", "dormitorios", "banos", "antig", "antig_na", "latitud", "longitud"]
 CAT = ["distrito", "tipo_ubic"]
 
 

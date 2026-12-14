@@ -3,7 +3,7 @@
 Tesis de Luis Angel Azaña Vega (Ciencia de la Computación, UNI). Asesor: Cesar Jesús Lara Ávila.
 
 **Pregunta:** bajo los supuestos declarados, ¿cuánto cambia el precio de oferta de un alquiler en Lima cuando el aviso incluye al menos una cochera, comparando departamentos equivalentes en lo observado?
-**Resultado principal:** +7.5 % (IC 95 %: 3.7–11.4 %), unos S/ 199 al mes, en avisos con dirección exacta y soporte común. Difiere por clase de distrito (1.5 %, 10.3 % y 17.8 %).
+**Resultado principal:** +7.4 % (IC 95 %: 3.8–11.2 %), unos S/ 196 al mes, en avisos con dirección exacta y soporte común. Difiere por clase de distrito (1.3 %, 8.2 % y 18.0 %).
 **Versión evaluada:** los resultados de la tesis corresponden al commit `dc6b1d15d1a7d026312681cba70c638e827aec03`.
 
 ## Notebooks (`notebooks/`), en orden de ejecución
@@ -15,7 +15,7 @@ Tesis de Luis Angel Azaña Vega (Ciencia de la Computación, UNI). Asesor: Cesar
 | `notebook3b_efecto_cochera` | **Resultado principal**: DML-IRM, soporte común, grilla, sensibilidad y GATE |
 | `notebook3c_placebo_cate` | Refutadores (placebo, causa común aleatoria, submuestras) y CATE con bosque causal validado con BLP |
 | `notebook3_estimacion_causal` | Análisis secundario: efecto de un baño adicional |
-| `notebook4_semisintetico` | Validación con verdad conocida (≈ 8 min) |
+| `notebook4_semisintetico` | Validación con verdad conocida (la etapa más lenta) |
 | `notebook_resumen` | **Recorrido de toda la tesis** con el EDA resumido (lee los resultados; corre en segundos) |
 
 Módulos: `causal_utils.py` (estimadores), `extraccion_ia.py` (prompt y API), `semisintetico.py` (simulación).
@@ -34,7 +34,9 @@ python -m venv .venv
 `main.py` ejecuta los notebooks en el orden de la tabla y escribe `manifest.sha256` con la huella SHA-256 de cada archivo de
 `notebooks/resultados/` (los de texto, con fin de línea LF, para que coincida en Windows y en Linux). `main.py --rapido` omite la
 simulación. Necesita los insumos privados `data/data_wrangling_20250324_202229.csv` y `csv/cochera_llm_cache.jsonl`; sin ellos no
-se puede reejecutar, y las pruebas que usan datos se omiten. El protocolo declarado está en `protocol/` y el esquema de datos y la
+se puede reejecutar, y las pruebas que usan datos se omiten. Regenerar la validación de la medición requiere además
+`csv/validacion_cochera_etiquetada.csv` (etiquetas del autor); sin ese archivo, el notebook 2b la omite y se reutilizan las
+métricas ya publicadas en `notebooks/resultados/resumen_validacion.json` y `R8_validacion_*.csv`. El protocolo declarado está en `protocol/` y el esquema de datos y la
 política de privacidad en `data_schema/`.
 
 Los datos (`data/`, `csv/`) y la clave (`.env`) no se versionan.
